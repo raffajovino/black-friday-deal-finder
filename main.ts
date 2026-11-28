@@ -35,5 +35,5 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // DealFinder revision: log the dossier summary so a local run shows the deal count and first-load bytes at a glance.
 const dossierText = buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 });
 writeFileSync(join(out, 'dossier.json'), dossierText);
-const dossier = JSON.parse(dossierText);
+const dossier = JSON.parse(new TextDecoder().decode(dossierText));
 console.log(`DealFinder dossier: ${dossier?.app?.files?.length ?? '?'} app files, first load ${dossier?.first_load?.bytes ?? '?'} bytes, ${dossier?.screenshots?.length ?? '?'} screenshots`);
